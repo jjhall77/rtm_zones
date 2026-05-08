@@ -1,0 +1,32 @@
+# RStudio / R session files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# ---- Data and cache (never commit) -----------------------------------------
+# Raw NYPD inputs and any local copies
+data/*
+!data/README.md
+
+# Pipeline cache (regenerable RDS files; can be large)
+output/cache/
+
+# Anything starting with raw_ or large_ (escape hatch for big inputs)
+raw_*
+large_*
+*.rds
+
+# ---- Outputs that ARE tracked ----------------------------------------------
+# (These rules just confirm the intent; nothing here actively excludes them.)
+# output/figures/*.png
+# output/data/*.csv
+# output/data/narrative_numbers.txt

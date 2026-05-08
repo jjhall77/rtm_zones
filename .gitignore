@@ -1,0 +1,15 @@
+# =============================================================================
+# Parent .gitignore
+#
+# This repo (RTM_vitalcity) tracks ONLY the rtm-zones-analysis/ subfolder.
+# Everything else — raw NYPD data, the Vital City explainer drafts, the
+# briefing-book DOCX exports, scratch scripts, etc. — stays local.
+# =============================================================================
+
+# Ignore everything by default
+*
+
+# Allow the rtm-zones-analysis project (its own .gitignore handles data/cache)
+!/.gitignore
+!/rtm-zones-analysis/
+!/rtm-zones-analysis/**

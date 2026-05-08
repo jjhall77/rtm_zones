@@ -1,0 +1,20 @@
+field,description
+outcome,"Outcome: 'shootings' or 'violent_street' (outdoor murder, robbery, felony assault)."
+spec,"Lookback window used to pick top blocks: 'three_year', 'one_year', or 'prior_summer'."
+target_year,Target summer year (Y). Comparison summer is Y-1.
+lookback_start,Start date of the lookback window used to score and rank blocks.
+lookback_end,End date of the lookback window used to score and rank blocks.
+n_zone_blocks,Number of NYC census blocks in the simulated 'zone' (selected blocks).
+zone_area_sq_mi,Total area of the selected blocks in square miles (target ~12).
+lookback_zone_count,Total incident count in the lookback window across all selected blocks.
+lookback_total_count,Total incident count in the lookback window across all NYC.
+zone_lookback_share,Selected blocks' share of citywide incidents during the lookback.
+zone_baseline,"Incidents in the selected blocks during the prior summer (Y-1, Jun 1 - Sep 30)."
+zone_target,"Incidents in the selected blocks during the target summer (Y, Jun 1 - Sep 30)."
+city_baseline,Incidents citywide during the prior summer.
+city_target,Incidents citywide during the target summer.
+zone_pct_chg,Selected-block percent change: (zone_target - zone_baseline) / zone_baseline.
+city_pct_chg,Citywide percent change: (city_target - city_baseline) / city_baseline.
+rtm_gap_pct,Gap: zone_pct_chg - city_pct_chg (negative = zones fell more than city).
+zone_share_baseline,Selected blocks' share of citywide incidents during the prior summer.
+zone_share_target,Selected blocks' share of citywide incidents during the target summer.

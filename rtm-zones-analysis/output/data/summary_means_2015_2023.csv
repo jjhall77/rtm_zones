@@ -1,0 +1,7 @@
+outcome,spec,n_years,mean_zone_chg,mean_city_chg,mean_rtm_gap,median_rtm_gap,share_zone_below_city
+shootings,one_year,9,-75.9,5.6,-81.5,-66,100
+shootings,prior_summer,9,-87.9,5.6,-93.5,-77.2,100
+shootings,three_year,9,-55.3,5.6,-60.9,-47,100
+violent_street,one_year,9,-32.3,1.8,-34.1,-34.5,100
+violent_street,prior_summer,9,-54.5,1.8,-56.3,-53.4,100
+violent_street,three_year,9,-14.7,1.8,-16.5,-16.9,100

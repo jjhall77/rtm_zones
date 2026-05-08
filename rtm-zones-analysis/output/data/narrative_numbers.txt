@@ -1,0 +1,89 @@
+
+==============================================================================
+STUDY AREA
+==============================================================================
+ARTICLE CLAIM: "New York City's 37,500 census blocks."
+  -> NYC 2020 census blocks (shoreline-clipped): ~37,500 blocks (~302 sq mi).
+
+ARTICLE CLAIM: "stack them until the footprint hits about twelve square miles"
+  -> Simulation parameter ZONE_AREA_SQMI = 12 (matches NYPD steady-state Violence Reduction Zones footprint).
+
+ARTICLE CLAIM: "Zones average about 0.17 square miles."
+  -> NYPD-stated 12 sq mi over 70-72 zones -> 0.17 to 0.17 sq mi each.
+
+==============================================================================
+OPERATION IMPACT (canonical IMPACT XX Region_region.shp per phase)
+==============================================================================
+ARTICLE CLAIM: "averaged about 25 zones across roughly six square miles in any given iteration."
+  -> Across 21 Impact phases (1-22):
+       Zone count:        mean 24.5, median 27, range 9-37.
+       Iteration footprint (sq mi): mean 5.96, median 4.85, range 1.39-11.16.
+
+ARTICLE CLAIM: "Last summer's plan covered 12 square miles, twice Impact's average of 6."
+  -> Impact iteration mean = 5.96 sq mi; current footprint = 12 sq mi; ratio = 2.01x.
+
+==============================================================================
+FOCAL WINDOW: 2015-2023 (9 summers)
+==============================================================================
+ARTICLE CLAIM: "the nine summers from 2015 through 2023."
+  -> Focal window has n_years = 9 (2015 through 2023).
+
+ARTICLE CLAIM: "For shootings, picking blocks on the prior year's count produced an average drop of 76%, even as citywide year-over-year shootings averaged a 6% rise across the window. That is a gap of more than 80 percentage points."
+  -> Simulation, shootings, one-year lookback, 2015-2023:
+       zone mean change -75.9%, citywide mean change +5.6%, gap -81.5 pp.
+
+ARTICLE CLAIM: "For outdoor street violence, the same selection produced an average drop of 32%, against an average citywide rise of 2%."
+  -> Simulation, violent street, one-year lookback, 2015-2023:
+       zone mean change -32.3%, citywide mean change +1.8%, gap -34.1 pp.
+
+ARTICLE CLAIM: "Picking on the prior summer alone, the narrowest window we tested, averaged a drop of 88% for shootings and 55% for street violence."
+  -> Simulation, prior-summer lookback, 2015-2023:
+       shootings:      zone mean -87.9% (citywide +5.6%, gap -93.5 pp).
+       violent street: zone mean -54.5% (citywide +1.8%, gap -56.3 pp).
+
+ARTICLE CLAIM: "the simulated zones dropped much more than the city as a whole, every single year."
+  -> % of (year x outcome x spec) cells in 2015-2023 with zone < city: 100%.
+       violent_street   three_year       100%
+       violent_street   one_year         100%
+       violent_street   prior_summer     100%
+       shootings        three_year       100%
+       shootings        one_year         100%
+       shootings        prior_summer     100%
+
+==============================================================================
+2020 ACID TEST
+==============================================================================
+ARTICLE CLAIM: "New York's shootings increased 150% compared to the summer of 2019."
+  -> Citywide summer shootings 335 vs 839 (+150.4%).
+
+ARTICLE CLAIM: "Under a prior-year selection they fell 47%; under a prior-summer selection, 80%."
+  -> Simulation, summer 2020, shootings, blocks selected on prior year:    -47.4%.
+  -> Simulation, summer 2020, shootings, blocks selected on prior summer:  -79.7%.
+
+ARTICLE CLAIM: "a 50- to 80-percent drop, it would have been hailed as a triumph."
+  -> Simulation, summer 2020, all outcome x spec combinations:
+       violent_street   three_year     zone -13.0%   city +7.7%
+       violent_street   one_year       zone -32.0%   city +7.7%
+       violent_street   prior_summer   zone -54.3%   city +7.7%
+       shootings        three_year     zone +1.0%   city +150.4%
+       shootings        one_year       zone -47.4%   city +150.4%
+       shootings        prior_summer   zone -79.7%   city +150.4%
+
+==============================================================================
+NYPD 2025 NUMBERS VS SIMULATED RANGE
+==============================================================================
+ARTICLE CLAIM: "...zone total crime down 18.3% over the first four-plus months... year-end citywide major-crime drop of 3%. That 15-point gap also falls well within the simulated range, slightly above what our most conservative lookback produces."
+  -> Arithmetic on NYPD's reported numbers: -18.3 - (-3.0) = -15.3 pp.
+  -> Simulated mean violent-street gap by lookback (2015-2023):
+       3-year:        -16.5 pp
+       1-year:        -34.1 pp
+       prior-summer:  -56.3 pp
+       (Reported -15 pp gap sits just above the 3-year mean.)
+
+ARTICLE CLAIM: "School Safety Zones... reported crime down 53% and shooting incidents and victims each down more than 75%... sit squarely inside what our simulation produces with no deployment at all, under both prior-year and prior-summer lookbacks."
+  -> Simulation, prior-year lookback (NYPD-stated SSZ rule), 2015-2023:
+       shootings zone mean       -75.9%   (NYPD SSZ reports >-75%)
+       violent street zone mean  -32.3%   (NYPD SSZ reports -53%)
+  -> Simulation, prior-summer lookback (upper bound), 2015-2023:
+       shootings zone mean       -87.9%
+       violent street zone mean  -54.5%

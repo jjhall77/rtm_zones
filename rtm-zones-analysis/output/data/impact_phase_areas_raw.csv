@@ -1,0 +1,22 @@
+file,n_zones,area_sqmi,phase,is_canonical
+IMPACT 01 Region_region.shp,26,4.991,1,TRUE
+IMPACT 02 Region_region.shp,33,3.758,2,TRUE
+IMPACT 03 Region_region.shp,27,3.398,3,TRUE
+IMPACT 04 Region_region.shp,21,9.429,4,TRUE
+IMPACT 05 Region_region.shp,10,1.392,5,TRUE
+IMPACT 06 Region_region.shp,17,5.445,6,TRUE
+IMPACT 07 Region_region.shp,17,5.024,7,TRUE
+IMPACT 08 Region_region.shp,29,3.154,8,TRUE
+IMPACT 09 Region_region.shp,14,10.795,9,TRUE
+IMPACT 10 Region_region.shp,17,11.12,10,TRUE
+IMPACT 11 Region_region.shp,23,10.924,11,TRUE
+IMPACT 12 Region_region.shp,15,10.082,12,TRUE
+IMPACT 13 Region_region.shp,9,3.348,13,TRUE
+IMPACT 14 Region_region.shp,33,11.162,14,TRUE
+IMPACT 15 Region_region.shp,31,4.265,15,TRUE
+IMPACT 16 Region_region.shp,30,3.871,16,TRUE
+IMPACT 17 Region_region.shp,30,4.124,17,TRUE
+IMPACT 18 Region_region.shp,27,4.402,18,TRUE
+IMPACT 19 Region_region.shp,37,4.983,19,TRUE
+IMPACT 20 Region_region.shp,33,4.732,20,TRUE
+IMPACT 22 Region_072514.shp,35,4.852,22,FALSE

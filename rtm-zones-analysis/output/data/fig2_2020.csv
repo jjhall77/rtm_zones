@@ -1,0 +1,13 @@
+outcome,selection_rule,series,pct_change_2020_vs_2019
+Shootings,Selected on prior 3 years,Selected blocks (top blocks from the prior period),0.0099
+Shootings,Selected on prior 3 years,All of New York City,1.5045
+Shootings,Selected on prior year,Selected blocks (top blocks from the prior period),-0.4742
+Shootings,Selected on prior year,All of New York City,1.5045
+Shootings,Selected on prior summer,Selected blocks (top blocks from the prior period),-0.797
+Shootings,Selected on prior summer,All of New York City,1.5045
+"Outdoor murder, robbery and felony assault",Selected on prior 3 years,Selected blocks (top blocks from the prior period),-0.1296
+"Outdoor murder, robbery and felony assault",Selected on prior 3 years,All of New York City,0.0771
+"Outdoor murder, robbery and felony assault",Selected on prior year,Selected blocks (top blocks from the prior period),-0.3199
+"Outdoor murder, robbery and felony assault",Selected on prior year,All of New York City,0.0771
+"Outdoor murder, robbery and felony assault",Selected on prior summer,Selected blocks (top blocks from the prior period),-0.5426
+"Outdoor murder, robbery and felony assault",Selected on prior summer,All of New York City,0.0771

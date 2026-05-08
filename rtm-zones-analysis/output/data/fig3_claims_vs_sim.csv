@@ -1,0 +1,9 @@
+outcome,source,zone_pct_change,citywide_pct_change,gap_percentage_points
+"Outdoor murder, robbery and felony assault",Simulation: top blocks by prior 3 years,-0.1422,0.0097,-15.2
+"Outdoor murder, robbery and felony assault",NYPD's 2025 claim (zone vs. citywide),-0.28,-0.03,-25
+"Outdoor murder, robbery and felony assault",Simulation: top blocks by prior year,-0.3186,0.0097,-32.8
+"Outdoor murder, robbery and felony assault",Simulation: top blocks by prior summer,-0.5331,0.0097,-54.3
+Shootings,NYPD's 2025 claim (zone vs. citywide),-0.47,-0.24,-23
+Shootings,Simulation: top blocks by prior 3 years,-0.5328,0.0455,-57.8
+Shootings,Simulation: top blocks by prior year,-0.7451,0.0455,-79.1
+Shootings,Simulation: top blocks by prior summer,-0.8714,0.0455,-91.7
