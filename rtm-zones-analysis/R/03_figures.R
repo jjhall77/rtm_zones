@@ -36,6 +36,11 @@ fig1[, outcome_label := fcase(
 fig1[, outcome_label := factor(outcome_label,
   levels = c("Shootings", "Outdoor murder, robbery and felony assault"))]
 
+# Three era bands: shaded periods are when a zone-style program was operating
+# (Operation Impact through summer 2015; Violence Reduction Zones from May
+# 2023). The white middle band is the no-zone-program gap. Era labels sit
+# near the top of each panel; y values are panel-specific because shootings
+# and violent-street outcomes have very different y-axis ranges.
 eras <- data.frame(
   xmin  = c(2009.5, 2015.5, 2022.5),
   xmax  = c(2015.5, 2022.5, 2025.5),
@@ -169,6 +174,10 @@ fwrite(fig2_csv, file.path(CSV_DIR, "fig2_2020.csv"))
 # FIGURE 3 — NYPD's 2025 claimed gaps vs simulated mechanical gaps
 #   "Pre-strategy" simulation means use target_year <= 2022.
 # =============================================================================
+# Restrict to 2010-2022 so the simulated gaps describe what selection alone
+# produces BEFORE any Violence Reduction Zones existed. The simulated gap is
+# therefore an apples-to-apples upper bound on the mechanical component of
+# NYPD's reported 2025 zone-vs-city drops.
 sim_pre <- results[target_year <= 2022,
                    .(zone_chg = mean(zone_pct_chg),
                      city_chg = mean(city_pct_chg),

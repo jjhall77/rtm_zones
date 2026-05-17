@@ -18,6 +18,9 @@
 source(here::here("R", "00_setup.R"))
 
 # ---- Census blocks ----------------------------------------------------------
+# Shoreline-clipped 2020 blocks (so block areas reflect actual land, not water).
+# Reproject to EPSG:2263 (NY State Plane, feet) so we can measure area in sq ft
+# and spatial-join against NYPD's state-plane coordinates without further conversion.
 message("Loading census blocks...")
 blocks_path <- file.path(DATA_DIR, "nycb2020_25d", "nycb2020.shp")
 if (!file.exists(blocks_path)) {
@@ -34,6 +37,9 @@ message(glue("  {nrow(blocks_sf)} blocks, ",
              "{round(sum(blocks_sf$area_sq_mi), 1)} sq mi total"))
 
 # ---- Complaints (KY_CD 101 / 105 / 106, outdoor only) -----------------------
+# Historic file covers through the prior full year; YTD file covers Jan-1 of
+# current year onward. Combining both gives complete coverage up to the
+# extract date.
 message("Loading complaints...")
 hist_files <- list.files(DATA_DIR, pattern = "NYPD_Complaint_Data_Historic.*\\.csv$",
                          full.names = TRUE)
@@ -54,23 +60,35 @@ read_cmp <- function(f) {
 cmp <- rbindlist(lapply(c(hist_files, ytd_files), read_cmp), fill = TRUE)
 message(glue("  Raw complaint rows: {comma(nrow(cmp))}"))
 
+# Keep only the felony violent-street categories that match how NYPD scopes
+# its zone "major crime" reporting. KY_CD 101 = murder, 105 = robbery,
+# 106 = felony assault. Some CSV exports embed commas in numeric fields, so
+# strip those before coercing.
 cmp[, ky_cd := as.numeric(str_remove_all(as.character(ky_cd), ","))]
-cmp <- cmp[ky_cd %in% c(101, 105, 106)]   # murder, robbery, felony assault
+cmp <- cmp[ky_cd %in% c(101, 105, 106)]
 message(glue("  After ky_cd filter (101/105/106): {comma(nrow(cmp))}"))
 
+# 2006-01-01 is the earliest date we need: a 3-year lookback for target
+# year 2010 reaches back to June 2007, plus buffer.
 cmp[, date := mdy(rpt_dt)]
 cmp <- cmp[!is.na(date) &
            date >= as.Date("2006-01-01") &
            date <= as.Date("2025-12-31")]
 
+# Transit jurisdiction (code 1) covers subway/PATH/etc. and is reported on a
+# separate geography; including it would mis-attribute platform incidents to
+# whatever block sits above the station.
 cmp[, jurisdiction_code := suppressWarnings(as.numeric(jurisdiction_code))]
-cmp <- cmp[is.na(jurisdiction_code) | jurisdiction_code != 1]   # drop transit
+cmp <- cmp[is.na(jurisdiction_code) | jurisdiction_code != 1]
 
 cmp[, x_coord_cd := suppressWarnings(as.numeric(str_remove_all(as.character(x_coord_cd), ",")))]
 cmp[, y_coord_cd := suppressWarnings(as.numeric(str_remove_all(as.character(y_coord_cd), ",")))]
 cmp <- cmp[!is.na(x_coord_cd) & x_coord_cd > 0 &
            !is.na(y_coord_cd) & y_coord_cd > 0]
 
+# Outdoor filter: an incident counts as outdoor if EITHER the location
+# descriptor OR the premise type matches our outdoor patterns (see 00_setup.R).
+# Either field alone misses too many real street incidents.
 cmp[, loc_of_occur_desc := toupper(coalesce(loc_of_occur_desc, ""))]
 cmp[, prem_typ_desc     := toupper(coalesce(prem_typ_desc, ""))]
 cmp[, is_outdoor := str_detect(loc_of_occur_desc, OUTSIDE_LOC_PATTERN) |
@@ -78,7 +96,9 @@ cmp[, is_outdoor := str_detect(loc_of_occur_desc, OUTSIDE_LOC_PATTERN) |
 cmp <- cmp[is_outdoor == TRUE]
 message(glue("  After outdoor + valid coords + non-transit: {comma(nrow(cmp))}"))
 
-# Spatial join
+# Spatial join: assign each complaint to the census block containing its
+# coordinates. left = FALSE drops complaints whose coordinates don't fall in
+# any block (e.g., bad geocodes that land in the harbor).
 message("Spatial join: complaints -> blocks...")
 cmp_sf <- st_as_sf(cmp[, .(date, ky_cd, x_coord_cd, y_coord_cd)],
                    coords = c("x_coord_cd", "y_coord_cd"),
@@ -89,6 +109,10 @@ saveRDS(cmp_dt, file.path(CACHE_DIR, "violent_street_blocks.rds"))
 message(glue("  Joined: {comma(nrow(cmp_dt))} rows"))
 
 # ---- Shootings --------------------------------------------------------------
+# Shooting incidents are a separate NYPD dataset, not a subset of complaints.
+# No outdoor filter needed: the dataset is already incident-level shootings,
+# nearly all of which occur in public space. No jurisdiction filter needed
+# either — transit shootings are negligible and already excluded upstream.
 message("Loading shootings...")
 sht_files <- list.files(DATA_DIR, pattern = "NYPD_Shootings.*\\.csv$",
                         full.names = TRUE)

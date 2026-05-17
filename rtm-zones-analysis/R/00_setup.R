@@ -30,6 +30,8 @@ dir.create(CACHE_DIR, recursive = TRUE, showWarnings = FALSE)
 # ---- Constants --------------------------------------------------------------
 SQFT_PER_SQMI  <- 27878400
 ZONE_AREA_SQMI <- 12              # match steady-state Violence Reduction Zones footprint
+# 2010-2025 = the years we have summer comparisons for. A 3-year lookback for
+# target year 2010 reaches back to 2007, inside our 2006+ complaint window.
 TARGET_YEARS   <- 2010:2025
 SPEC_NAMES     <- c("three_year", "one_year", "prior_summer")
 SPEC_LABELS    <- c(three_year   = "3 yr lookback",
@@ -38,7 +40,11 @@ SPEC_LABELS    <- c(three_year   = "3 yr lookback",
 OUTCOME_LABELS <- c(shootings      = "Shootings",
                     violent_street = "Outdoor murder + robbery + felony assault")
 
-# Outdoor patterns (filter complaints to street-level outdoor incidents)
+# Outdoor filter: zone foot deployments target street-level activity, so we
+# restrict the violent-street outcome to incidents whose location descriptor
+# OR premise type matches one of these patterns. Either field alone is too
+# noisy; the union catches park benches, sidewalks, transit station entrances,
+# etc. without sweeping in apartments and stores.
 OUTSIDE_LOC_PATTERN  <- "OUTSIDE|FRONT OF|OPPOSITE OF|REAR OF"
 OUTSIDE_PREM_PATTERN <- paste0(
   "STREET|SIDEWALK|PARKING LOT|PARK|PLAYGROUND|BRIDGE|TUNNEL|",

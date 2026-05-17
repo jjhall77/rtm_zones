@@ -24,6 +24,9 @@ blocks_area <- readRDS(file.path(CACHE_DIR, "blocks_area.rds"))
 setkey(blocks_area, GEOID)
 
 # ---- Window definitions (return c(start, end)) ------------------------------
+# All three windows end just before the target summer begins, so the score
+# used to PICK zones never overlaps the period we MEASURE the drop on.
+# (Otherwise we'd be selecting on the dependent variable.)
 window_for_spec <- function(spec, Y) {
   jun1 <- as.Date(sprintf("%d-06-01", Y))
   switch(spec,
@@ -35,6 +38,10 @@ window_for_spec <- function(spec, Y) {
 }
 
 # ---- Zone selection ---------------------------------------------------------
+# Rank blocks by lookback count (desc), break ties by smaller area first so
+# denser blocks win. Cumulative-sum the areas and stop at the first block
+# that pushes the running total past 12 sq mi. The result is the set of
+# blocks that a 12-sq-mi "top by spike" program would have picked for Y.
 pick_zones <- function(dt_block_counts, target_area = ZONE_AREA_SQMI) {
   z <- merge(dt_block_counts[N > 0], blocks_area, by = "GEOID")
   setorder(z, -N, area_sq_mi)
@@ -48,6 +55,9 @@ counts_in_window <- function(dt, start, end) {
   dt[date >= start & date <= end, .(N = .N), by = GEOID]
 }
 
+# Runs one (year x spec x outcome) cell of the grid. Target summer is always
+# Jun 1 - Sep 30 of Y; baseline is the same calendar window in Y-1, so
+# seasonality cancels out of the zone-vs-city comparison.
 simulate_one <- function(dt, outcome_name, Y, spec) {
   w <- window_for_spec(spec, Y)
   cnts <- counts_in_window(dt, w[1], w[2])
@@ -93,6 +103,10 @@ res_s <- run_grid(shootings, "shootings")
 results <- rbind(res_v, res_s)
 
 # ---- Derived columns --------------------------------------------------------
+# rtm_gap_pct is the headline figure: the gap between the zone-only change
+# and the citywide change, in proportion points. Negative = zones fell more
+# than the city. This is what NYPD's press releases implicitly report as
+# evidence of deployment effect, and what selection alone also produces.
 results[, zone_pct_chg        := (zone_target - zone_baseline) / zone_baseline]
 results[, city_pct_chg        := (city_target - city_baseline) / city_baseline]
 results[, rtm_gap_pct         := zone_pct_chg - city_pct_chg]
